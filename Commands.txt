@@ -1,0 +1,11 @@
+#Terminal 1 - Backend Server
+cd BackEnd;node start-with-stripe.js
+
+#Terminal 2 - Frontend Server
+cd FrontEnd;npm run dev
+
+#Terminal 3 - Fast Chatbot Server
+cd "E:\Cognitive Space\semantic-qa-fyp"
+.\venv\Scripts\Activate.ps1
+python run_server.py
+

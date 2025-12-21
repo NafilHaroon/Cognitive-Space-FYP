@@ -1,0 +1,705 @@
+/* Theme CSS Custom Properties - Simplified to Light and Dark only */
+
+/* Hero Overlay - Consistent blue overlay for both themes */
+.hero-overlay,
+div.hero-overlay,
+.hero-overlay.absolute,
+div.hero-overlay.absolute,
+.theme-light .hero-overlay,
+.theme-light div.hero-overlay,
+.theme-light .hero-overlay.absolute,
+.theme-light div.hero-overlay.absolute,
+.theme-light .hero-section .hero-overlay,
+.theme-light .hero-section div.hero-overlay,
+.theme-dark .hero-overlay,
+.theme-dark div.hero-overlay,
+.theme-dark .hero-overlay.absolute,
+.theme-dark div.hero-overlay.absolute,
+.theme-dark .hero-section .hero-overlay,
+.theme-dark .hero-section div.hero-overlay {
+  background-color: #1E3A8A !important;
+  background: #1E3A8A !important;
+  opacity: 0.4 !important;
+  z-index: -1 !important; /* Behind content, above background image */
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100vh !important;
+}
+
+/* CRITICAL: Force hero overlay to stay blue in dark theme - highest priority */
+.theme-dark .hero-overlay[style*="background-color"],
+.theme-dark div.hero-overlay[style*="background-color"],
+.theme-dark .hero-section .hero-overlay[style*="background-color"],
+.theme-dark .hero-section div.hero-overlay[style*="background-color"] {
+  background-color: #1E3A8A !important;
+  background: #1E3A8A !important;
+}
+
+
+/* FIX HERO SECTION BACKGROUND - Force transparent in dark theme */
+.theme-dark .hero-section {
+  background-color: transparent !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* FIX HERO BACKGROUND IMAGE CONTAINER - Force transparent in dark theme */
+.theme-dark .hero-section .hero-bg-image,
+.theme-dark .hero-bg-image {
+  background-color: transparent !important;
+  background: transparent !important;
+  background-image: url('/heroimage.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* FIX CTA SECTION - Force blue gradient in dark theme */
+.theme-dark section:last-of-type,
+.theme-dark .py-12.bg-gradient-to-br.from-blue-600.to-blue-900 {
+  background-color: transparent !important;
+  background: linear-gradient(to right bottom, rgb(37, 99, 235), rgb(30, 58, 138)) !important;
+  background-image: linear-gradient(to right bottom, rgb(37, 99, 235), rgb(30, 58, 138)) !important;
+  color: rgb(255, 255, 255) !important;
+}
+
+/* FIX CTA BUTTONS - Force correct colors in dark theme */
+.theme-dark section:last-of-type .bg-white.text-blue-600,
+.theme-dark section:last-of-type button.bg-white,
+.theme-dark section:last-of-type a.bg-white {
+  background-color: rgb(255, 255, 255) !important;
+  background: rgb(255, 255, 255) !important;
+  color: rgb(37, 99, 235) !important;
+  border: 2px solid rgb(255, 255, 255) !important;
+}
+
+.theme-dark section:last-of-type .border-2.border-white.text-white,
+.theme-dark section:last-of-type button.border-2,
+.theme-dark section:last-of-type a.border-2 {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: rgb(255, 255, 255) !important;
+  border: 2px solid rgb(255, 255, 255) !important;
+}
+
+
+
+
+
+
+
+/* Hero Section Button Styling - Light Theme */
+.theme-light .hero-section .bg-white,
+.theme-light .hero-section button.bg-white,
+.theme-light .hero-section a.bg-white {
+  background-color: #FFFFFF !important;
+  color: #2563EB !important;
+  border: 2px solid #FFFFFF !important;
+}
+
+.theme-light .hero-section .border-white {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 2px solid #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+.theme-light .hero-section .border-white:hover {
+  background-color: #FFFFFF !important;
+  color: #2563EB !important;
+}
+
+/* Hero Section Button Styling - Dark Theme */
+.theme-dark .hero-section .bg-white,
+.theme-dark .hero-section button.bg-white,
+.theme-dark .hero-section a.bg-white {
+  background-color: #FFFFFF !important;
+  color: #2563EB !important;
+  border: 2px solid #FFFFFF !important;
+}
+
+.theme-dark .hero-section .border-white {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 2px solid #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+.theme-dark .hero-section .border-white:hover {
+  background-color: #FFFFFF !important;
+  color: #2563EB !important;
+}
+
+/* Hero Section Background Fix - Ensure image shows in both themes */
+.hero-section {
+  background: transparent !important;
+  position: relative !important;
+  z-index: 10 !important;
+  min-height: 100vh !important;
+}
+
+.hero-section .hero-bg-image {
+  background-image: url('/heroimage.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: -2 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.theme-dark .hero-section .hero-bg-image,
+.theme-light .hero-section .hero-bg-image {
+  background-image: url('/heroimage.jpg') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* Force hero section to be theme-independent */
+.theme-dark .hero-section,
+.theme-light .hero-section {
+  background: transparent !important;
+  color: white !important;
+}
+
+.theme-dark .hero-section *,
+.theme-light .hero-section * {
+  color: inherit !important;
+}
+
+/* Ensure hero section content is always visible and above overlay */
+.hero-section .text-white,
+.hero-section h1,
+.hero-section h2,
+.hero-section h3,
+.hero-section p,
+.hero-section span,
+.hero-section button,
+.hero-section a,
+.hero-section div:last-child {
+  color: white !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Hero content container - above overlay */
+.hero-section > div:last-child {
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+:root {
+  /* Default theme (Light) */
+  --color-primary: #3B82F6;
+  --color-secondary: #6366F1;
+  --color-background: #FFFFFF;
+  --color-surface: #F8FAFC;
+  --color-surfaceSecondary: #F1F5F9;
+  --color-text: #1F2937;
+  --color-textSecondary: #6B7280;
+  --color-textMuted: #9CA3AF;
+  --color-border: #E5E7EB;
+  --color-borderSecondary: #D1D5DB;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-info: #3B82F6;
+}
+
+/* Light Theme */
+.theme-light {
+  --color-primary: #3B82F6;
+  --color-secondary: #6366F1;
+  --color-background: #FFFFFF;
+  --color-surface: #F8FAFC;
+  --color-surfaceSecondary: #F1F5F9;
+  --color-text: #1F2937;
+  --color-textSecondary: #6B7280;
+  --color-textMuted: #9CA3AF;
+  --color-border: #E5E7EB;
+  --color-borderSecondary: #D1D5DB;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-info: #3B82F6;
+}
+
+/* Dark Theme - Enhanced for full window coverage */
+.theme-dark {
+  --color-primary: #60A5FA;
+  --color-secondary: #818CF8;
+  --color-background: #111827;
+  --color-surface: #1F2937;
+  --color-surfaceSecondary: #374151;
+  --color-text: #F9FAFB;
+  --color-textSecondary: #D1D5DB;
+  --color-textMuted: #9CA3AF;
+  --color-border: #374151;
+  --color-borderSecondary: #4B5563;
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
+  --color-error: #F87171;
+  --color-info: #60A5FA;
+}
+
+/* Global theme application */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Body and main containers */
+body,
+html {
+  background-color: var(--color-background) !important;
+  color: var(--color-text) !important;
+}
+
+/* Main app container */
+#root {
+  background-color: var(--color-background) !important;
+  color: var(--color-text) !important;
+  min-height: 100vh;
+}
+
+/* Page containers */
+.min-h-screen {
+  background-color: var(--color-background) !important;
+  color: var(--color-text) !important;
+}
+
+/* Cards and surfaces - Comprehensive overrides */
+.bg-white,
+.bg-gray-50,
+.bg-gray-100,
+.bg-gray-200,
+.bg-gray-300,
+.bg-slate-50,
+.bg-slate-100,
+.bg-slate-200 {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
+}
+
+/* Text colors */
+.text-gray-900,
+.text-gray-800,
+.text-gray-700,
+.text-gray-600 {
+  color: var(--color-text) !important;
+}
+
+.text-gray-500,
+.text-gray-400 {
+  color: var(--color-textSecondary) !important;
+}
+
+.text-gray-300,
+.text-gray-200 {
+  color: var(--color-textMuted) !important;
+}
+
+/* Border colors */
+.border-gray-200,
+.border-gray-300 {
+  border-color: var(--color-border) !important;
+}
+
+.border-gray-100,
+.border-gray-400 {
+  border-color: var(--color-borderSecondary) !important;
+}
+
+/* Input fields */
+input,
+textarea,
+select {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1) !important;
+}
+
+/* Buttons */
+button {
+  transition: all 0.3s ease;
+}
+
+/* Navigation theme support */
+.nav-theme {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+
+.nav-theme .nav-link {
+  color: var(--color-textSecondary) !important;
+}
+
+.nav-theme .nav-link:hover {
+  color: var(--color-text) !important;
+  background-color: var(--color-surfaceSecondary) !important;
+}
+
+.nav-theme .nav-link.active {
+  color: var(--color-primary) !important;
+  background-color: var(--color-surfaceSecondary) !important;
+}
+
+/* Sidebar theme support */
+.sidebar-theme {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+
+.sidebar-theme .sidebar-link {
+  color: var(--color-textSecondary) !important;
+}
+
+.sidebar-theme .sidebar-link:hover {
+  color: var(--color-text) !important;
+  background-color: var(--color-surfaceSecondary) !important;
+}
+
+.sidebar-theme .sidebar-link.active {
+  color: var(--color-primary) !important;
+  background-color: var(--color-surfaceSecondary) !important;
+}
+
+/* Form elements */
+.form-group {
+  background-color: var(--color-surface) !important;
+}
+
+.form-label {
+  color: var(--color-text) !important;
+}
+
+/* Dropdown menus */
+.dropdown-menu {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+
+.dropdown-item {
+  color: var(--color-textSecondary) !important;
+}
+
+.dropdown-item:hover {
+  background-color: var(--color-surfaceSecondary) !important;
+  color: var(--color-text) !important;
+}
+
+/* Modal and overlay elements */
+.modal,
+.overlay {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
+}
+
+.modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Utility classes for theme colors */
+.bg-theme-primary { background-color: var(--color-primary) !important; }
+.bg-theme-secondary { background-color: var(--color-secondary) !important; }
+.bg-theme-background { background-color: var(--color-background) !important; }
+.bg-theme-surface { background-color: var(--color-surface) !important; }
+.bg-theme-surfaceSecondary { background-color: var(--color-surfaceSecondary) !important; }
+
+.text-theme-primary { color: var(--color-primary) !important; }
+.text-theme-secondary { color: var(--color-secondary) !important; }
+.text-theme-text { color: var(--color-text) !important; }
+.text-theme-textSecondary { color: var(--color-textSecondary) !important; }
+.text-theme-textMuted { color: var(--color-textMuted) !important; }
+
+.border-theme-primary { border-color: var(--color-primary) !important; }
+.border-theme-secondary { border-color: var(--color-secondary) !important; }
+.border-theme-border { border-color: var(--color-border) !important; }
+.border-theme-borderSecondary { border-color: var(--color-borderSecondary) !important; }
+
+/* Override transitions for elements that shouldn't animate */
+.no-transition,
+.no-transition * {
+  transition: none !important;
+}
+
+/* Dark theme specific improvements - Comprehensive overrides */
+.theme-dark {
+  /* Ensure all backgrounds are dark */
+  background-color: var(--color-background) !important;
+}
+
+/* Support for theme-dark: prefix classes */
+.theme-dark .theme-dark\:bg-gray-800 {
+  background-color: var(--color-surface) !important;
+}
+
+.theme-dark .theme-dark\:bg-gray-900 {
+  background-color: var(--color-background) !important;
+}
+
+.theme-dark .theme-dark\:text-white {
+  color: var(--color-text) !important;
+}
+
+.theme-dark .theme-dark\:text-gray-300 {
+  color: var(--color-textSecondary) !important;
+}
+
+.theme-dark .theme-dark\:from-blue-800 {
+  --tw-gradient-from: var(--color-surfaceSecondary) !important;
+}
+
+.theme-dark .theme-dark\:to-blue-900 {
+  --tw-gradient-to: var(--color-surface) !important;
+}
+
+.theme-dark .theme-dark\:from-green-800 {
+  --tw-gradient-from: var(--color-surfaceSecondary) !important;
+}
+
+.theme-dark .theme-dark\:to-green-900 {
+  --tw-gradient-to: var(--color-surface) !important;
+}
+
+.theme-dark .theme-dark\:from-purple-800 {
+  --tw-gradient-from: var(--color-surfaceSecondary) !important;
+}
+
+.theme-dark .theme-dark\:to-purple-900 {
+  --tw-gradient-to: var(--color-surface) !important;
+}
+
+.theme-dark .theme-dark\:text-blue-300 {
+  color: var(--color-primary) !important;
+}
+
+.theme-dark .theme-dark\:text-green-300 {
+  color: var(--color-success) !important;
+}
+
+.theme-dark .theme-dark\:text-purple-300 {
+  color: var(--color-secondary) !important;
+}
+
+.theme-dark .bg-gray-50,
+.theme-dark .bg-gray-100,
+.theme-dark .bg-gray-200,
+.theme-dark .bg-gray-300,
+.theme-dark .bg-white,
+.theme-dark .bg-slate-50,
+.theme-dark .bg-slate-100,
+.theme-dark .bg-slate-200,
+.theme-dark .bg-blue-50,
+.theme-dark .bg-blue-100,
+.theme-dark .bg-green-50,
+.theme-dark .bg-green-100,
+.theme-dark .bg-yellow-50,
+.theme-dark .bg-yellow-100,
+.theme-dark .bg-red-50,
+.theme-dark .bg-red-100,
+.theme-dark .bg-purple-50,
+.theme-dark .bg-purple-100 {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
+}
+
+.theme-dark .text-gray-900,
+.theme-dark .text-gray-800,
+.theme-dark .text-gray-700,
+.theme-dark .text-gray-600 {
+  color: var(--color-text) !important;
+}
+
+.theme-dark .text-gray-500,
+.theme-dark .text-gray-400 {
+  color: var(--color-textSecondary) !important;
+}
+
+.theme-dark .text-gray-300,
+.theme-dark .text-gray-200 {
+  color: var(--color-textMuted) !important;
+}
+
+.theme-dark .border-gray-200,
+.theme-dark .border-gray-300,
+.theme-dark .border-gray-100 {
+  border-color: var(--color-border) !important;
+}
+
+/* Specific overrides for common bright elements */
+.theme-dark .bg-gradient-to-r,
+.theme-dark .bg-gradient-to-br,
+.theme-dark .bg-gradient-to-b {
+  background: linear-gradient(to right, var(--color-surface), var(--color-surfaceSecondary)) !important;
+}
+
+/* Override any remaining bright icon backgrounds */
+.theme-dark .bg-green-100,
+.theme-dark .bg-blue-100,
+.theme-dark .bg-yellow-100,
+.theme-dark .bg-red-100,
+.theme-dark .bg-purple-100 {
+  background-color: var(--color-surfaceSecondary) !important;
+}
+
+/* Additional overrides for any remaining bright sections */
+.theme-dark .bg-opacity-10,
+.theme-dark .bg-opacity-20,
+.theme-dark .bg-opacity-30,
+.theme-dark .bg-opacity-40,
+.theme-dark .bg-opacity-50 {
+  background-color: var(--color-surface) !important;
+}
+
+/* Override any light overlay or backdrop elements */
+.theme-dark .backdrop-blur,
+.theme-dark .bg-white\/10,
+.theme-dark .bg-white\/20,
+.theme-dark .bg-white\/30 {
+  background-color: var(--color-surface) !important;
+}
+
+/* Ensure all container elements use dark backgrounds */
+.theme-dark .container,
+.theme-dark .max-w-*,
+.theme-dark .mx-auto,
+.theme-dark .px-*,
+.theme-dark .py-* {
+  background-color: transparent !important;
+}
+
+/* Override any remaining light text on dark backgrounds */
+.theme-dark .text-black,
+.theme-dark .text-gray-900,
+.theme-dark .text-gray-800 {
+  color: var(--color-text) !important;
+}
+
+/* Force dark theme on main layout elements */
+.theme-dark div:not([class*="bg-theme-"]):not([class*="bg-primary-"]):not([class*="bg-secondary-"]):not([class*="bg-success-"]):not([class*="bg-warning-"]):not([class*="bg-error-"]):not([class*="bg-info-"]) {
+  background-color: var(--color-background) !important;
+}
+
+.theme-dark section:not([class*="bg-theme-"]):not([class*="bg-primary-"]):not([class*="bg-secondary-"]):not([class*="bg-success-"]):not([class*="bg-warning-"]):not([class*="bg-error-"]):not([class*="bg-info-"]) {
+  background-color: var(--color-background) !important;
+}
+
+.theme-dark main:not([class*="bg-theme-"]):not([class*="bg-primary-"]):not([class*="bg-secondary-"]):not([class*="bg-success-"]):not([class*="bg-warning-"]):not([class*="bg-error-"]):not([class*="bg-info-"]) {
+  background-color: var(--color-background) !important;
+}
+
+/* Specific overrides for common layout containers */
+.theme-dark .main-content,
+.theme-dark .content-area,
+.theme-dark .page-content,
+.theme-dark .app-content,
+.theme-dark .main-container,
+.theme-dark .content-container {
+  background-color: var(--color-background) !important;
+}
+
+/* Override any remaining Tailwind background classes */
+.theme-dark [class*="bg-gray-"],
+.theme-dark [class*="bg-slate-"],
+.theme-dark [class*="bg-zinc-"],
+.theme-dark [class*="bg-neutral-"],
+.theme-dark [class*="bg-stone-"] {
+  background-color: var(--color-background) !important;
+}
+
+/* Force all divs with background classes to use dark theme */
+.theme-dark div[class*="bg-"] {
+  background-color: var(--color-background) !important;
+}
+
+/* Specific fix for the main content area issue */
+.theme-dark .min-h-screen,
+.theme-dark .h-screen,
+.theme-dark .h-full {
+  background-color: var(--color-background) !important;
+}
+
+/* Override any inline styles or high-specificity selectors - EXCEPT hero overlay */
+.theme-dark [style*="background-color"]:not(.hero-overlay):not([class*="hero-overlay"]) {
+  background-color: var(--color-background) !important;
+}
+
+/* Force dark theme on any element that might have light backgrounds */
+.theme-dark *[class*="bg-gray-50"],
+.theme-dark *[class*="bg-gray-100"],
+.theme-dark *[class*="bg-gray-200"],
+.theme-dark *[class*="bg-white"],
+.theme-dark *[class*="bg-slate-50"],
+.theme-dark *[class*="bg-slate-100"],
+.theme-dark *[class*="bg-slate-200"] {
+  background-color: var(--color-background) !important;
+}
+
+/* Ultra-aggressive overrides for any remaining light sections */
+.theme-dark div,
+.theme-dark section,
+.theme-dark main,
+.theme-dark article,
+.theme-dark aside,
+.theme-dark header,
+.theme-dark footer {
+  background-color: var(--color-background) !important;
+}
+
+/* Override any element with inline styles - EXCEPT hero overlay */
+.theme-dark [style*="background"]:not(.hero-overlay):not([class*="hero-overlay"]) {
+  background-color: var(--color-background) !important;
+}
+
+/* Force dark theme on all possible container classes */
+.theme-dark .container,
+.theme-dark .max-w-*,
+.theme-dark .w-full,
+.theme-dark .h-full,
+.theme-dark .min-h-screen,
+.theme-dark .min-h-full {
+  background-color: var(--color-background) !important;
+}
+
+/* Scrollbar styling for dark theme */
+.theme-dark ::-webkit-scrollbar {
+  width: 8px;
+}
+
+.theme-dark ::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+.theme-dark ::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+.theme-dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-borderSecondary);
+}

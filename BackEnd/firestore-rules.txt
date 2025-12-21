@@ -1,0 +1,226 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Users collection
+    match /users/{userId} {
+      // Users can read/write their own data
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      
+      // Allow admins to read/write all user data
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Courses collection
+    match /courses/{courseId} {
+      // Anyone can read published courses
+      allow read: if resource.data.status == 'published';
+      
+      // Course creators can read/write their own courses
+      allow read, write: if request.auth != null && 
+        request.auth.uid == resource.data.instructorId;
+      
+      // Admins can read/write all courses
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      
+      // Professionals can create new courses
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'professional' &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.verified == true &&
+        request.auth.uid == request.resource.data.instructorId;
+    }
+    
+    // Bookings collection
+    match /bookings/{bookingId} {
+      // Users can read/write their own bookings (student or professional)
+      allow read, write: if request.auth != null && 
+        (request.auth.uid == resource.data.studentId || 
+         request.auth.uid == resource.data.professionalId);
+      
+      // Students can create bookings
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'student' &&
+        request.auth.uid == request.resource.data.studentId;
+      
+      // Admins can read/write all bookings
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Payments collection
+    match /payments/{paymentId} {
+      // Users can read their own payment records
+      allow read: if request.auth != null && 
+        request.auth.uid == resource.data.userId;
+      
+      // Only backend can create payment records (via Firebase Admin SDK)
+      allow create: if false;
+      
+      // Admins can read all payment records
+      allow read: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Chat sessions (for chatbot functionality)
+    match /chatSessions/{sessionId} {
+      // Users can read/write their own chat sessions
+      allow read, write: if request.auth != null && 
+        request.auth.uid == resource.data.userId;
+      
+      // Users can create their own chat sessions
+      allow create: if request.auth != null && 
+        request.auth.uid == request.resource.data.userId;
+    }
+    
+    // Professional verification documents
+    match /verificationDocuments/{docId} {
+      // Professionals can read/write their own verification documents
+      allow read, write: if request.auth != null && 
+        request.auth.uid == resource.data.professionalId;
+      
+      // Professionals can create their own verification documents
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'professional' &&
+        request.auth.uid == request.resource.data.professionalId;
+      
+      // Admins can read all verification documents
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Reviews collection
+    match /reviews/{reviewId} {
+      // Anyone can read published reviews
+      allow read: if resource.data.status == 'published';
+      
+      // Students can create reviews for courses they've purchased
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'student' &&
+        request.auth.uid == request.resource.data.studentId;
+      
+      // Review authors can update their own reviews
+      allow update: if request.auth != null && 
+        request.auth.uid == resource.data.studentId;
+      
+      // Admins can read/write all reviews
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // ============================================================================
+    // FILE MANAGEMENT COLLECTIONS
+    // ============================================================================
+    
+    // Certifications collection
+    match /certifications/{userId} {
+      // Professionals can read/write their own certifications
+      allow read, write: if request.auth != null && 
+        request.auth.uid == userId;
+      
+      // Professionals can create their own certifications
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'professional' &&
+        request.auth.uid == userId;
+      
+      // Admins can read/write all certifications
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Profile Pictures collection
+    match /profile_pictures/{userId} {
+      // Users can read/write their own profile pictures
+      allow read, write: if request.auth != null && 
+        request.auth.uid == userId;
+      
+      // Users can create their own profile pictures
+      allow create: if request.auth != null && 
+        request.auth.uid == userId;
+      
+      // Admins can read/write all profile pictures
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Course Materials collection
+    match /course_materials/{materialId} {
+      // Authors can read/write their own course materials
+      allow read, write: if request.auth != null && 
+        request.auth.uid == resource.data.author_id;
+      
+      // Verified professionals can create course materials
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'professional' &&
+        exists(/databases/$(database)/documents/professionals/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/professionals/$(request.auth.uid)).data.isVerified == true &&
+        request.auth.uid == request.resource.data.author_id;
+      
+      // Students can read approved course materials
+      allow read: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'student' &&
+        resource.data.status == 'approved';
+      
+      // Admins can read/write all course materials
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Professionals collection (for verification status)
+    match /professionals/{userId} {
+      // Professionals can read/write their own professional data
+      allow read, write: if request.auth != null && 
+        request.auth.uid == userId;
+      
+      // Professionals can create their own professional data
+      allow create: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'professional' &&
+        request.auth.uid == userId;
+      
+      // Admins can read/write all professional data
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      
+      // Students can read verified professional data (for booking)
+      allow read: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'student' &&
+        resource.data.isVerified == true;
+    }
+    
+    // Verification Logs collection
+    match /verification_logs/{logId} {
+      // Only admins can read/write verification logs
+      allow read, write: if request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      
+      // Only backend can create verification logs (via Firebase Admin SDK)
+      allow create: if false;
+    }
+    
+    // Default deny all other reads/writes
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

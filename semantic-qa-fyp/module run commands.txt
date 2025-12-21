@@ -1,0 +1,3 @@
+venv\Scripts\activate       
+
+python models/flan_t5_answer.py

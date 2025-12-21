@@ -1,0 +1,13 @@
+{
+  "model_type": "t5",
+  "d_model": 1024,
+  "d_ff": 4096,
+  "d_kv": 64,
+  "num_heads": 16,
+  "num_layers": 24,
+  "num_decoder_layers": 24,
+  "vocab_size": 32128,
+  "fine_tuned_for": "FORENSIC_PSYCHIATRY_AND_CRIMINAL_BEHAVIOR",
+  "training_examples": 172,
+  "created_at": "2025-11-16T06:35:37.149398"
+}

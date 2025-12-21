@@ -1,0 +1,48 @@
+{
+  "base_model": "google/flan-t5-base",
+  "use_lora": true,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "last_updated": "2025-11-16T06:35:37.144411",
+  "last_trained_pdf": "FORENSIC_PSYCHIATRY_AND_CRIMINAL_BEHAVIOR",
+  "model_type": "flan_t5_incremental_finetuned",
+  "status": "incremental_training_active",
+  "training_history": [
+    {
+      "pdf_name": "COGNITIVE_PSYCHOLOGY_AND_NEUROSCIENCE",
+      "timestamp": "2025-09-26T12:25:42.888610",
+      "chunks_used": 39,
+      "training_type": "incremental",
+      "model_version": 1
+    },
+    {
+      "pdf_name": "BEHAVIORAL_PSYCHOLOGY_AND_CONDITIONING",
+      "timestamp": "2025-09-29T16:23:07.922874",
+      "chunks_used": 109,
+      "training_type": "incremental",
+      "model_version": 2
+    },
+    {
+      "pdf_name": "ABNORMAL_PSYCHOLOGY_AND_MENTAL_DISORDERS",
+      "timestamp": "2025-09-29T16:45:07.410747",
+      "chunks_used": 146,
+      "training_type": "incremental",
+      "model_version": 3
+    },
+    {
+      "pdf_name": "NEUROPSYCHIATRY_AND_BRAIN_DISORDERS",
+      "timestamp": "2025-11-15T21:11:41.802738",
+      "chunks_used": 127,
+      "training_type": "incremental",
+      "model_version": 4
+    },
+    {
+      "pdf_name": "FORENSIC_PSYCHIATRY_AND_CRIMINAL_BEHAVIOR",
+      "timestamp": "2025-11-16T06:35:37.144411",
+      "chunks_used": 172,
+      "training_type": "incremental",
+      "model_version": 5
+    }
+  ],
+  "total_training_sessions": 5
+}
