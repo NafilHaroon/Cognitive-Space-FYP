@@ -478,7 +478,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 👥 Authors
 
-**Haseeb Malik** - Platform Administrator & Developer
+**Haseeb Malik** - Platform Developer
 
 ---
 
@@ -497,7 +497,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 For issues or questions:
 - Create an issue in the GitHub repository
-- Contact: your-email@example.com
+- Contact: haseeb4444059@gmail.com
 
 ---
 
