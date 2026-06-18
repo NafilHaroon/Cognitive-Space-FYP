@@ -1,401 +1,430 @@
+<div align="center">
+
 # 🧠 Cognitive Space
 
-**AI-Powered Mental Health Platform with Semantic QA System**
+### AI-Powered Mental Health Platform
 
-A comprehensive mental health platform integrating professional consultation booking, video course management, intelligent chatbot assistance, and advanced semantic question-answering capabilities for psychiatry domain.
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org/)
+[![Firebase](https://img.shields.io/badge/Firebase-Firestore-FFCA28?style=flat-square&logo=firebase&logoColor=black)](https://firebase.google.com/)
+[![Stripe](https://img.shields.io/badge/Stripe-Payments-008CDD?style=flat-square&logo=stripe&logoColor=white)](https://stripe.com/)
+[![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 
----
+*A full-stack mental health platform connecting students with verified professionals — featuring appointment booking, video courses, AI chatbot assistance, and a custom NLP-powered Semantic QA engine.*
 
-## 📋 Table of Contents
+[Features](#-features) · [Tech Stack](#-tech-stack) · [Architecture](#-architecture) · [Installation](#-installation) · [API Docs](#-api-documentation) · [Contributing](#-contributing)
 
-- [Overview](#overview)
-- [Key Features](#key-features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Prerequisites](#prerequisites)
-- [Installation & Setup](#installation--setup)
-- [Running the Application](#running-the-application)
-- [Environment Configuration](#environment-configuration)
-- [API Documentation](#api-documentation)
-- [Deployment](#deployment)
-- [Contributing](#contributing)
-- [License](#license)
+</div>
 
 ---
 
-## 🎯 Overview
+## 🌐 Overview
 
-Cognitive Space is a full-stack mental health platform designed to provide:
+**Cognitive Space** is a Final Year Project (FYP) that builds a bridge between people seeking mental health support and verified professionals who can provide it. The platform operates across three roles and three independent servers:
 
-1. **Professional Services**: Verified mental health professionals offering consultations
-2. **Educational Content**: Video courses on psychology and psychiatry
-3. **AI Chatbot**: Intelligent chatbot for instant mental health guidance
-4. **Semantic QA System**: Advanced NLP-based question answering for psychiatry domain knowledge
+| Role | What they can do |
+|------|-----------------|
+| **Student** | Browse professionals, book appointments, purchase & watch courses, chat with AI |
+| **Mental Health Professional** | Manage profile & availability, accept bookings, upload courses, track earnings |
+| **Admin** | Verify professional credentials, manage users, view revenue analytics |
 
 ---
 
-## ✨ Key Features
+## ✨ Features
 
 ### 🔐 Authentication & Authorization
-- Multi-role system (Admin, Professional, Student)
-- JWT-based authentication
-- Firebase integration for secure user management
-- Professional verification workflow
+- Multi-role system: Student, Professional, Admin
+- JWT-based authentication + Firebase Auth
+- Professional credential verification workflow (admin-approved)
+- Email notifications for bookings, payments, and verifications
 
 ### 💼 Professional Services
-- Professional registration with credential verification
-- Appointment booking and scheduling
-- Video consultation integration
-- Revenue management and commission tracking
+- Profile creation with credentials and certifications
+- Availability calendar management
+- Appointment booking & management system
+- Google Meet integration for online consultations
+- Earnings dashboard with commission tracking (85% professional / 15% platform)
 
 ### 📚 Course Management
-- Video course creation and publishing
-- Course purchase system with Stripe integration
-- Progress tracking and completion certificates
-- Cloudinary integration for video storage
+- Professionals publish video courses with PDF materials
+- Cloudinary CDN for video/image storage and streaming
+- Course purchase via Stripe
+- Students track purchased courses from their dashboard
 
-### 🤖 AI-Powered Chatbot
-- Real-time chat interface
-- Context-aware responses
-- Integration with Semantic QA system for domain-specific queries
-- Conversation history tracking
+### 🤖 AI Chatbot
+- Floating chatbot available across the platform
+- Powered by Google Gemini AI
+- Connected to the Semantic QA system for domain-specific psychology questions
+- Real-time WebSocket communication with conversation history
 
-### 🧠 Semantic QA System (NLP Module)
-- **Hybrid Retrieval**: BM25 (sparse) + Dense embeddings (FAISS)
-- **Vector Search**: Fast similarity search using FAISS indexes
-- **Reranking**: Cross-encoder for precision ranking
-- **Answer Generation**: Grounded, citation-backed responses
-- **Domain**: Specialized in psychiatry and mental health topics
+### 🧠 Semantic QA System (Python NLP)
+A separate Python/Flask microservice providing grounded, citation-backed answers from psychology literature:
 
-### 💰 Payment Processing
-- Stripe integration for secure payments
-- Commission-based revenue sharing (85% professional, 15% platform)
+| Component | Technology |
+|-----------|-----------|
+| Dense retrieval | FAISS (Facebook AI Similarity Search) |
+| Sparse retrieval | BM25 (Okapi) |
+| Answer generation | Fine-tuned Flan-T5 |
+| Reranking | Cross-encoder (ms-marco-MiniLM-L-6-v2) |
+| Embeddings | Sentence Transformers (all-MiniLM-L6-v2) |
+| Knowledge base | 6 curated psychology / psychiatry PDFs |
+
+**Domains covered:** Abnormal Psychology, Behavioral Psychology, Cognitive Neuroscience, Forensic Psychiatry, Neuropsychiatry, Psychotherapy Theories
+
+### 💰 Payment System
+- Stripe API with webhook verification
+- 85% / 15% revenue split (professional / platform)
 - Wallet management for professionals
-- Transaction history and analytics
+- Full transaction history and analytics
+
+### 📊 Admin Dashboard
+- User management and verification
+- Platform-wide revenue and sales analytics
+- Professional credential review and approval
 
 ---
 
 ## 🛠️ Tech Stack
 
-### **Backend**
-- **Runtime**: Node.js + Express.js
-- **Database**: Firebase Firestore
-- **Authentication**: Firebase Auth + JWT
-- **Payment**: Stripe API
-- **File Storage**: Cloudinary
-- **Email**: NodeMailer with Gmail SMTP
+### Frontend
+| Technology | Purpose |
+|-----------|---------|
+| React 18 + Vite | SPA framework and build tool |
+| Redux Toolkit | Global state management |
+| React Router v6 | Client-side routing |
+| Tailwind CSS | Utility-first styling |
+| Axios | HTTP client |
+| Stripe.js | Client-side payment UI |
 
-### **Frontend**
-- **Framework**: React 18 + Vite
-- **State Management**: Redux Toolkit
-- **Routing**: React Router v6
-- **Styling**: Tailwind CSS
-- **UI Components**: Headless UI, Heroicons
-- **HTTP Client**: Axios
+### Backend
+| Technology | Purpose |
+|-----------|---------|
+| Node.js + Express | REST API server |
+| Firebase Admin SDK | Auth verification + Firestore access |
+| JSON Web Tokens (JWT) | Stateless authentication |
+| Helmet + Rate Limiting | Security headers and abuse prevention |
+| Stripe API | Payment processing + webhooks |
+| Cloudinary SDK | Media upload and delivery |
+| NodeMailer | Transactional email via Gmail SMTP |
+| ws (WebSocket) | Real-time chatbot communication |
+| Google Gemini API | AI chatbot responses |
 
-### **Semantic QA (Python NLP Module)**
-- **Framework**: Flask (REST API server)
-- **NLP Models**: 
-  - Sentence Transformers (all-MiniLM-L6-v2)
-  - Fine-tuned Flan-T5 for answer generation
-  - Cross-encoder for reranking
-- **Vector Search**: FAISS (Facebook AI Similarity Search)
-- **Sparse Retrieval**: BM25 (Okapi)
-- **Database**: SQLite for metadata
-- **PDF Processing**: PyPDF2, pdfplumber
+### Semantic QA (Python)
+| Technology | Purpose |
+|-----------|---------|
+| Flask | REST API microservice |
+| FAISS | Vector similarity search |
+| BM25 (rank-bm25) | Sparse keyword retrieval |
+| Sentence Transformers | Text embeddings |
+| Flan-T5 | Answer generation model |
+| Cross-encoder | Result reranking |
+| PyPDF2 / pdfplumber | PDF ingestion and chunking |
+| SQLite | Document metadata storage |
+
+---
+
+## 🏗️ Architecture
+
+The project runs as **three separate servers**:
+
+```
+┌──────────────────────────────────────────────────────┐
+│          Users (Student / Professional / Admin)       │
+└──────────────────────┬───────────────────────────────┘
+                       │  HTTP / WebSocket
+┌──────────────────────┼───────────────────────────────┐
+│   Frontend — React 18 + Vite + Redux  (port 5173)     │
+│   Auth · Dashboard · Courses · Booking · Chatbot      │
+└──────────────────────┬───────────────────────────────┘
+                       │  REST API + WebSocket
+┌──────────────────────┼───────────────────────────────┐
+│   Backend — Node.js + Express         (port 5000)     │
+│   /auth · /courses · /bookings · /payments · /admin   │
+└──┬──────┬──────┬──────┬────────────────┬──────────────┘
+   │      │      │      │                │
+Firebase Stripe Cloudinary Gemini AI    HTTP
+Auth+DB                               (port 5001)
+                                         │
+                              ┌──────────┴──────────┐
+                              │ Semantic QA — Python │
+                              │ FAISS · BM25 · T5    │
+                              └──────────────────────┘
+```
+
+### Data Flow Examples
+
+**Student books an appointment:**
+1. Student selects professional → views availability (React)
+2. Frontend calls `POST /api/bookings/create` (Node.js)
+3. Backend verifies JWT, writes booking to Firestore
+4. Email notification sent to both student and professional (NodeMailer)
+5. Professional joins via Google Meet link at scheduled time
+
+**AI chatbot answers a psychology question:**
+1. User types question in chatbot UI
+2. Frontend sends message via WebSocket
+3. Backend routes to `/api/chatbot` → calls Gemini AI
+4. If domain-specific, backend also calls Semantic QA server (`POST /ask`)
+5. FAISS + BM25 retrieval → reranking → Flan-T5 generation
+6. Citation-backed answer returned to user in real time
 
 ---
 
 ## 📁 Project Structure
 
 ```
-Cognitive Space/
-├── BackEnd/                    # Node.js backend server
-│   ├── config/                 # Configuration files
-│   ├── controllers/            # Route controllers
-│   ├── middleware/             # Auth & validation middleware
-│   ├── routes/                 # API routes
-│   ├── services/               # Business logic services
-│   ├── utils/                  # Utility functions
-│   ├── app.js                  # Main application file
-│   ├── start-with-stripe.js    # Server entry point with Stripe
-│   ├── package.json
-│   └── env.example             # Environment variables template
+Cognitive-Space-FYP/
+├── BackEnd/                      # Node.js + Express API
+│   ├── config/                   # Firebase, Cloudinary, Stripe, Gemini config
+│   ├── controllers/              # Business logic
+│   │   ├── authController.js     # Registration, login, JWT
+│   │   ├── bookingController.js  # Appointment scheduling
+│   │   ├── courseController.js   # Course CRUD + purchase
+│   │   ├── paymentController.js  # Stripe + revenue split
+│   │   ├── chatbotController.js  # Gemini + Semantic QA routing
+│   │   └── adminController.js    # Verification + analytics
+│   ├── middleware/               # auth.js, security.js, upload.js, validation.js
+│   ├── routes/                   # API route definitions
+│   ├── services/                 # Email scheduler, AI service, cron jobs
+│   ├── utils/                    # Email templates, Cloudinary helpers
+│   └── app.js                    # Express entry point
 │
-├── FrontEnd/                   # React frontend application
-│   ├── public/                 # Static assets
-│   ├── src/
-│   │   ├── components/         # Reusable UI components
-│   │   ├── pages/              # Page components
-│   │   ├── services/           # API service layer
-│   │   ├── store/              # Redux store & slices
-│   │   ├── utils/              # Helper functions
-│   │   ├── App.jsx             # Root component
-│   │   └── main.jsx            # Entry point
-│   ├── package.json
-│   └── vite.config.js
+├── FrontEnd/                     # React 18 SPA
+│   └── src/
+│       ├── components/
+│       │   ├── Auth/             # ProtectedRoute, RoleBasedRoute, VerificationCheck
+│       │   ├── Chatbot/          # FloatingChatbotButton, EnhancedCourseChatbot
+│       │   ├── Course/           # VideoPlayer, PDFPreview, CourseViewer
+│       │   ├── Student/          # EnhancedBookingInterface
+│       │   └── Professional/     # AvailabilityManager
+│       ├── pages/
+│       │   ├── Admin/            # Dashboard, Analytics, Revenue, Verification
+│       │   ├── Professional/     # Dashboard, Courses, Bookings, Earnings, Profile
+│       │   └── Student/          # Dashboard, Bookings, Courses, Profile
+│       ├── store/slices/         # authSlice, bookingSlice, courseSlice, paymentSlice
+│       └── services/             # Axios service layer (api.js, authService.js, ...)
 │
-├── semantic-qa-fyp/            # Python NLP semantic QA system
-│   ├── src/                    # Source code
-│   │   ├── document_processor/ # PDF ingestion & chunking
-│   │   ├── embeddings/         # Vector embedding generation
-│   │   ├── retrieval/          # Hybrid retrieval (BM25 + Dense)
-│   │   ├── generation/         # Answer generation
-│   │   └── utils/              # Utilities
-│   ├── models/                 # Fine-tuned models
-│   ├── faiss_indexes/          # FAISS vector indexes
-│   ├── chunks/                 # Processed document chunks
-│   ├── run_server.py           # Flask API server
-│   ├── requirements.txt        # Python dependencies
-│   └── SETUP_GUIDE.md
-│
-├── Commands.txt                # Quick start commands
-├── README.md                   # This file
-└── .gitignore
+└── semantic-qa-fyp/              # Python NLP microservice
+    ├── src/
+    │   ├── server.py             # Flask REST API (port 5001)
+    │   ├── faiss_store.py        # FAISS index management
+    │   └── parser.py             # PDF chunking
+    ├── models/
+    │   ├── flan_t5_answer.py     # Flan-T5 answer generation
+    │   └── cag_answer.py         # Context-Augmented Generation
+    ├── faiss_indexes/            # Pre-built FAISS indexes (6 domains)
+    └── semantic-qa-fyp/pdfs/     # Source PDFs
 ```
 
 ---
 
 ## 📦 Prerequisites
 
-Before you begin, ensure you have the following installed:
+| Tool | Version | Link |
+|------|---------|------|
+| Node.js | v18+ | [nodejs.org](https://nodejs.org/) |
+| Python | v3.9+ | [python.org](https://python.org/) |
+| Git | latest | [git-scm.com](https://git-scm.com/) |
 
-- **Node.js** (v18 or higher) - [Download](https://nodejs.org/)
-- **Python** (v3.9 or higher) - [Download](https://www.python.org/)
-- **Git** - [Download](https://git-scm.com/)
-- **npm** or **yarn** package manager
-- **Firebase Account** - [Sign up](https://firebase.google.com/)
-- **Stripe Account** - [Sign up](https://stripe.com/)
-- **Cloudinary Account** - [Sign up](https://cloudinary.com/)
+**External accounts needed:**
+
+| Service | Purpose | Sign up |
+|---------|---------|---------|
+| Firebase | Auth + Database | [console.firebase.google.com](https://console.firebase.google.com/) |
+| Stripe | Payments | [dashboard.stripe.com](https://dashboard.stripe.com/) |
+| Cloudinary | Media storage | [cloudinary.com](https://cloudinary.com/) |
+| Google Cloud | Gemini AI + Gmail | [console.cloud.google.com](https://console.cloud.google.com/) |
 
 ---
 
-## 🚀 Installation & Setup
+## 🚀 Installation
 
-### **1. Clone the Repository**
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/cognitive-space.git
 cd cognitive-space
 ```
 
-### **2. Backend Setup**
+### 2. Backend setup
 
 ```bash
 cd BackEnd
-
-# Install dependencies
 npm install
-
-# Create environment file
 cp env.example .env
-
-# Edit .env file with your credentials (see Environment Configuration section)
-# You'll need: Firebase, Stripe, Cloudinary, Gmail SMTP credentials
+# Fill in .env with your credentials (see Environment Variables below)
 ```
 
-### **3. Frontend Setup**
+### 3. Frontend setup
 
 ```bash
 cd ../FrontEnd
-
-# Install dependencies
 npm install
-
-# Create environment file (if needed)
-# Update API base URL in src/config.js if necessary
+# No extra config needed for local development
 ```
 
-### **4. Semantic QA System Setup (Python)**
+### 4. Semantic QA setup
 
 ```bash
 cd ../semantic-qa-fyp
 
-# Create virtual environment
+# Create a virtual environment
 python -m venv venv
 
-# Activate virtual environment
-# On Windows:
-.\venv\Scripts\Activate.ps1
-# On macOS/Linux:
+# Activate it
+# Windows:
+venv\Scripts\activate
+# macOS / Linux:
 source venv/bin/activate
 
-# Install dependencies
+# Install Python dependencies
 pip install -r requirements.txt
-
-# Download required models (first run will auto-download)
-# Models: all-MiniLM-L6-v2, cross-encoder/ms-marco-MiniLM-L-6-v2
+# First run will auto-download the Sentence Transformer and Cross-Encoder models
 ```
 
 ---
 
 ## ▶️ Running the Application
 
-Use the provided commands from `Commands.txt`:
+Start all three servers in separate terminals:
 
-### **Terminal 1: Backend Server**
 ```bash
+# Terminal 1 — Backend API
 cd BackEnd
 node start-with-stripe.js
-```
-Server runs on: `http://localhost:5000`
+# → Running at http://localhost:5000
 
-### **Terminal 2: Frontend Server**
-```bash
+# Terminal 2 — Frontend
 cd FrontEnd
 npm run dev
-```
-Frontend runs on: `http://localhost:5173`
+# → Running at http://localhost:5173
 
-### **Terminal 3: Semantic QA Server**
-```bash
+# Terminal 3 — Semantic QA
 cd semantic-qa-fyp
-.\venv\Scripts\Activate.ps1    # Windows
-# source venv/bin/activate     # macOS/Linux
+source venv/bin/activate   # or venv\Scripts\activate on Windows
 python run_server.py
+# → Running at http://localhost:5001
 ```
-QA Server runs on: `http://localhost:5001`
+
+Open `http://localhost:5173` in your browser.
 
 ---
 
-## 🔧 Environment Configuration
+## 🔧 Environment Variables
 
-### **Backend (.env)**
-
-Create `BackEnd/.env` file with the following variables:
+Create `BackEnd/.env` using `env.example` as a template:
 
 ```env
-# Server Configuration
+# Server
 PORT=5000
 NODE_ENV=development
 
-# Firebase Configuration
+# Firebase Service Account
 FIREBASE_PROJECT_ID=your_project_id
-FIREBASE_PRIVATE_KEY_ID=your_private_key_id
 FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
-FIREBASE_CLIENT_EMAIL=your_client_email
-FIREBASE_CLIENT_ID=your_client_id
-FIREBASE_AUTH_URI=https://accounts.google.com/o/oauth2/auth
-FIREBASE_TOKEN_URI=https://oauth2.googleapis.com/token
-FIREBASE_AUTH_PROVIDER_X509_CERT_URL=https://www.googleapis.com/oauth2/v1/certs
-FIREBASE_CLIENT_X509_CERT_URL=your_cert_url
+FIREBASE_CLIENT_EMAIL=firebase-adminsdk-xxx@your-project.iam.gserviceaccount.com
 
-# JWT Secret
-JWT_SECRET=your_strong_jwt_secret_key_here
+# JWT
+JWT_SECRET=your_strong_secret_minimum_32_characters
 
-# Stripe Configuration
-STRIPE_SECRET_KEY=sk_test_your_stripe_secret_key
-STRIPE_PUBLISHABLE_KEY=pk_test_your_stripe_publishable_key
-STRIPE_WEBHOOK_SECRET=whsec_your_webhook_secret
+# Stripe
+STRIPE_SECRET_KEY=sk_test_...
+STRIPE_PUBLISHABLE_KEY=pk_test_...
+STRIPE_WEBHOOK_SECRET=whsec_...
 
-# Cloudinary Configuration
+# Cloudinary
 CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_api_key
-CLOUDINARY_API_SECRET=your_api_secret
+CLOUDINARY_API_KEY=your_key
+CLOUDINARY_API_SECRET=your_secret
 
-# Google OAuth (for Gmail SMTP)
-GOOGLE_CLIENT_ID=your_google_client_id
-GOOGLE_CLIENT_SECRET=your_google_client_secret
+# Gemini AI
+GEMINI_API_KEY=your_gemini_api_key
 
-# Email Configuration
+# Email (Gmail App Password)
 EMAIL_USER=your_email@gmail.com
 EMAIL_PASSWORD=your_app_specific_password
-EMAIL_FROM=noreply@cognitivespace.com
 
-# Frontend URL (for CORS)
+# URLs
 FRONTEND_URL=http://localhost:5173
-
-# Semantic QA Server URL
 SEMANTIC_QA_URL=http://localhost:5001
 ```
 
-### **Firebase Setup**
-
-1. Go to [Firebase Console](https://console.firebase.google.com/)
-2. Create a new project
-3. Enable **Authentication** (Email/Password)
-4. Enable **Firestore Database**
-5. Create a **Service Account**:
-   - Go to Project Settings > Service Accounts
-   - Click "Generate New Private Key"
-   - Extract credentials to `.env` file
-
-### **Stripe Setup**
-
-1. Sign up at [Stripe](https://stripe.com/)
-2. Get your API keys from Dashboard > Developers > API keys
-3. Set up webhooks:
-   - URL: `http://localhost:5000/api/stripe/webhook`
-   - Events: `payment_intent.succeeded`, `payment_intent.payment_failed`
-
-### **Cloudinary Setup**
-
-1. Sign up at [Cloudinary](https://cloudinary.com/)
-2. Get credentials from Dashboard
-3. Create upload presets for videos and images
-
-### **Gmail SMTP Setup**
-
-1. Enable 2-Factor Authentication on your Google account
-2. Generate an App Password:
-   - Google Account > Security > 2-Step Verification > App passwords
-3. Use this password in `EMAIL_PASSWORD`
+> ⚠️ **Never commit `.env` files.** They are already in `.gitignore`.
 
 ---
 
-## 📖 API Documentation
-
-### **Backend REST API**
+## 📚 API Documentation
 
 Base URL: `http://localhost:5000/api`
 
-#### Authentication Endpoints
-- `POST /auth/register` - User registration
-- `POST /auth/login` - User login
-- `POST /auth/professional/register` - Professional registration
-- `GET /auth/me` - Get current user
+### Authentication
 
-#### Admin Endpoints
-- `GET /admin/dashboard` - Admin statistics
-- `GET /admin/users` - List all users
-- `GET /admin/verification` - Pending verifications
-- `POST /admin/verify/:professionalId` - Verify professional
+| Method | Endpoint | Auth | Description |
+|--------|---------|------|-------------|
+| `POST` | `/auth/register` | ❌ | Register a new student |
+| `POST` | `/auth/login` | ❌ | Login, returns JWT token |
+| `POST` | `/auth/professional/register` | ❌ | Professional registration |
+| `GET` | `/auth/me` | JWT | Get current user info |
 
-#### Course Endpoints
-- `GET /courses` - List all courses
-- `POST /courses` - Create course (Professional only)
-- `GET /courses/:id` - Get course details
-- `POST /courses/:id/purchase` - Purchase course
+### Courses
 
-#### Booking Endpoints
-- `GET /booking/availability/:professionalId` - Get availability
-- `POST /booking/create` - Create booking
-- `GET /booking/my-bookings` - User's bookings
+| Method | Endpoint | Auth | Description |
+|--------|---------|------|-------------|
+| `GET` | `/courses` | ❌ | List all published courses |
+| `POST` | `/courses` | Professional | Create a new course |
+| `GET` | `/courses/:id` | ❌ | Get course details |
+| `POST` | `/courses/:id/purchase` | Student | Purchase a course via Stripe |
 
-### **Semantic QA API**
+### Bookings
 
-Base URL: `http://localhost:5001`
+| Method | Endpoint | Auth | Description |
+|--------|---------|------|-------------|
+| `GET` | `/availability/:proId` | JWT | Get professional's available slots |
+| `POST` | `/bookings/create` | Student | Book an appointment |
+| `GET` | `/bookings/my-bookings` | JWT | Get user's booking history |
+| `PUT` | `/bookings/:id/status` | Professional | Confirm or cancel booking |
 
-#### Endpoints
-- `POST /upload` - Upload PDF document
-- `POST /ask` - Ask question (returns answer with citations)
-- `GET /documents` - List uploaded documents
-- `DELETE /document/:doc_id` - Delete document
+### Payments
 
-**Example Request:**
+| Method | Endpoint | Auth | Description |
+|--------|---------|------|-------------|
+| `POST` | `/payments/create-intent` | JWT | Create Stripe payment intent |
+| `POST` | `/payments/webhook` | Stripe | Handle Stripe webhook events |
+| `GET` | `/payments/history` | JWT | Get payment history |
+
+### Admin
+
+| Method | Endpoint | Auth | Description |
+|--------|---------|------|-------------|
+| `GET` | `/admin/dashboard` | Admin | Platform-wide stats |
+| `GET` | `/admin/users` | Admin | List all users |
+| `GET` | `/admin/verification` | Admin | Pending professional verifications |
+| `POST` | `/admin/verify/:proId` | Admin | Approve a professional |
+
+### Semantic QA (port 5001)
+
+| Method | Endpoint | Description |
+|--------|---------|-------------|
+| `POST` | `/ask` | Ask a psychology/psychiatry question |
+| `POST` | `/upload` | Upload a new PDF document |
+| `GET` | `/documents` | List indexed documents |
+
+**Example request:**
 ```json
-POST /ask
+POST http://localhost:5001/ask
 {
   "question": "What is Cognitive Behavioral Therapy?",
   "top_k": 5
 }
 ```
 
-**Example Response:**
+**Example response:**
 ```json
 {
-  "answer": "CBT is a structured psychotherapy combining cognitive restructuring and behavioral techniques...",
-  "citations": ["DOC_001_1", "DOC_002_3"],
+  "answer": "CBT is a structured psychotherapy that combines cognitive restructuring and behavioral techniques...",
+  "citations": ["COGNITIVE_PSYCHOLOGY_1", "PSYCHOTHERAPY_TECHNIQUES_3"],
   "confidence": 0.94,
   "latency_ms": 125
 }
@@ -403,113 +432,90 @@ POST /ask
 
 ---
 
-## 🔒 Security Notes
+## 🔒 Security
 
-- **Never commit** `.env` files or credential JSON files to version control
-- **Use environment variables** for all sensitive data
-- **Rotate secrets** regularly (JWT secret, API keys)
-- **Validate all inputs** on both client and server
-- **Use HTTPS** in production
-- **Implement rate limiting** for public APIs
+- All private routes protected by JWT middleware
+- Rate limiting on `/api/auth` and all `/api/` routes (Helmet.js)
+- Stripe webhook signature verification
+- File upload type and size validation (Multer)
+- Input sanitization via custom validation middleware
+- Firebase security rules for Firestore access control
 
----
-
-## 🚢 Deployment
-
-### **Backend (Node.js)**
-Recommended platforms:
-- **Heroku** - [Guide](https://devcenter.heroku.com/articles/deploying-nodejs)
-- **Railway** - [Guide](https://docs.railway.app/deploy/deployments)
-- **AWS EC2** - [Guide](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EC2_GetStarted.html)
-
-### **Frontend (React)**
-Recommended platforms:
-- **Vercel** - [Guide](https://vercel.com/docs)
-- **Netlify** - [Guide](https://docs.netlify.com/)
-- **AWS S3 + CloudFront** - [Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html)
-
-### **Semantic QA Server (Python)**
-Recommended platforms:
-- **AWS EC2** with GPU (for faster inference)
-- **Google Cloud Compute Engine**
-- **Azure VM**
+> See `BackEnd/firestore-rules.txt` for the complete Firestore security rule set.
 
 ---
 
 ## 🧪 Testing
 
-### Backend Tests
 ```bash
+# Backend — run the comprehensive testing guide
 cd BackEnd
-npm test
-```
+node scripts/fyp-testing-guide.js
 
-### Frontend Tests
-```bash
-cd FrontEnd
-npm test
-```
+# Test specific integrations
+node test-chatbot-integration.js
+node test-payment-system.js
+node test-email-system.js
 
-### Semantic QA Tests
-```bash
+# Semantic QA
 cd semantic-qa-fyp
 python test_integration.py
+python test_fresh_system.py
 ```
+
+---
+
+## 🚢 Deployment
+
+| Service | Recommended Platform | Notes |
+|---------|---------------------|-------|
+| Frontend | [Vercel](https://vercel.com/) / [Netlify](https://netlify.com/) | Set `VITE_API_URL` env var |
+| Backend | [Railway](https://railway.app/) / [Heroku](https://heroku.com/) | Set all `.env` variables |
+| Semantic QA | AWS EC2 / Google Cloud VM | GPU recommended for faster inference |
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please follow these steps:
-
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
+2. Create a feature branch: `git checkout -b feature/your-feature-name`
+3. Commit your changes: `git commit -m 'feat: describe your change'`
+4. Push to your branch: `git push origin feature/your-feature-name`
 5. Open a Pull Request
 
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 👥 Authors
-
-**Haseeb Malik** - Platform Developer
-
----
-
-## 🙏 Acknowledgments
-
-- Firebase for authentication and database
-- Stripe for payment processing
-- Cloudinary for media storage
-- HuggingFace for pre-trained NLP models
-- FAISS for efficient vector search
-- All open-source libraries and contributors
-
----
-
-## 📞 Support
-
-For issues or questions:
-- Create an issue in the GitHub repository
-- Contact: haseeb4444059@gmail.com
+Please follow [Conventional Commits](https://www.conventionalcommits.org/) for commit messages.
 
 ---
 
 ## 🗺️ Roadmap
 
 - [ ] Mobile app (React Native)
-- [ ] Real-time video consultations (WebRTC)
-- [ ] Multi-language support
-- [ ] Advanced analytics dashboard
-- [ ] AI-powered mental health assessments
+- [ ] Real-time video consultations (WebRTC, no Google Meet dependency)
+- [ ] Multi-language support (Urdu / Arabic)
+- [ ] AI-powered mental health self-assessment tools
 - [ ] Integration with wearable devices
+- [ ] Advanced analytics and reporting dashboard
 
 ---
 
-**Built with ❤️ for mental health awareness and accessibility**
+## 📄 License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 👨‍💻 Author
+
+**Haseeb Malik** — Final Year Project (FYP)
+
+📧 haseeb4444059@gmail.com
+
+---
+
+<div align="center">
+
+Built with ❤️ for mental health awareness and accessibility
+
+*Cognitive Space — Connecting minds, one session at a time.*
+
+</div>

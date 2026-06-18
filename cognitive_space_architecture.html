@@ -1,0 +1,114 @@
+<h2 class="sr-only">Cognitive Space system architecture: Users connect via HTTP to React frontend, which talks to Node.js backend, which integrates with Firebase, Stripe, Cloudinary, Gemini AI, and a Python Semantic QA service, all backed by Firebase Firestore</h2>
+<style>
+.arch{padding:8px 0}
+.sec{border-radius:var(--border-radius-lg);padding:12px 16px;margin-bottom:2px}
+.sec-hd{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:500;margin-bottom:10px}
+.sec-hd i{font-size:15px}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border-radius:var(--border-radius-md);padding:5px 10px;font-size:12px;font-weight:500;flex:1;min-width:76px;text-align:center;white-space:nowrap}
+.arr{display:flex;align-items:center;height:22px}
+.arr::before,.arr::after{content:'';flex:1;height:1px;background:var(--color-border-tertiary)}
+.arr-lbl{font-size:11px;color:var(--color-text-tertiary);padding:0 12px;white-space:nowrap}
+.two-col{display:grid;grid-template-columns:3fr 2fr;gap:6px}
+.l-u{border:1.5px solid var(--color-border-secondary)}
+.l-u .sec-hd{color:var(--color-text-secondary)}
+.l-u .chip{background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);color:var(--color-text-primary)}
+.l-fe{border:1.5px solid #185FA5}
+.l-fe .sec-hd{color:#185FA5}
+.l-fe .chip{background:#E6F1FB;border:1px solid #B5D4F4;color:#0C447C}
+.l-be{border:1.5px solid #534AB7}
+.l-be .sec-hd{color:#534AB7}
+.l-be .chip{background:#EEEDFE;border:1px solid #CECBF6;color:#3C3489}
+.l-sv{border:1.5px solid #0F6E56}
+.l-sv .sec-hd{color:#0F6E56}
+.l-sv .chip{background:#E1F5EE;border:1px solid #9FE1CB;color:#085041}
+.l-qa{border:1.5px solid #993C1D}
+.l-qa .sec-hd{color:#993C1D}
+.l-qa .chip{background:#FAECE7;border:1px solid #F5C4B3;color:#712B13}
+.l-db{border:1.5px solid #854F0B}
+.l-db .sec-hd{color:#854F0B}
+.l-db .chip{background:#FAEEDA;border:1px solid #FAC775;color:#633806}
+@media(prefers-color-scheme:dark){
+.l-fe{border-color:#378ADD}.l-fe .sec-hd{color:#85B7EB}.l-fe .chip{background:#042C53;border-color:#0C447C;color:#85B7EB}
+.l-be{border-color:#7F77DD}.l-be .sec-hd{color:#AFA9EC}.l-be .chip{background:#26215C;border-color:#3C3489;color:#AFA9EC}
+.l-sv{border-color:#1D9E75}.l-sv .sec-hd{color:#5DCAA5}.l-sv .chip{background:#04342C;border-color:#085041;color:#5DCAA5}
+.l-qa{border-color:#D85A30}.l-qa .sec-hd{color:#F0997B}.l-qa .chip{background:#4A1B0C;border-color:#712B13;color:#F0997B}
+.l-db{border-color:#EF9F27}.l-db .sec-hd{color:#FAC775}.l-db .chip{background:#412402;border-color:#633806;color:#FAC775}
+}
+</style>
+<div class="arch">
+<div class="sec l-u">
+  <div class="sec-hd"><i class="ti ti-users" aria-hidden="true"></i> Users — 3 roles</div>
+  <div class="chips">
+    <div class="chip">Student</div>
+    <div class="chip">Mental health professional</div>
+    <div class="chip">Admin</div>
+  </div>
+</div>
+<div class="arr"><span class="arr-lbl">HTTP · WebSocket</span></div>
+<div class="sec l-fe">
+  <div class="sec-hd"><i class="ti ti-device-desktop" aria-hidden="true"></i> Frontend — React 18 · Vite · Redux Toolkit · Tailwind CSS</div>
+  <div class="chips">
+    <div class="chip">Login / Register</div>
+    <div class="chip">Student dashboard</div>
+    <div class="chip">Professional dashboard</div>
+    <div class="chip">Course viewer</div>
+    <div class="chip">Booking interface</div>
+    <div class="chip">AI chatbot UI</div>
+    <div class="chip">Stripe checkout</div>
+    <div class="chip">Admin panel</div>
+  </div>
+</div>
+<div class="arr"><span class="arr-lbl">REST API (port 5000) · WebSocket (ws://)</span></div>
+<div class="sec l-be">
+  <div class="sec-hd"><i class="ti ti-server" aria-hidden="true"></i> Backend — Node.js · Express · JWT · Helmet · Rate limiting</div>
+  <div class="chips">
+    <div class="chip">/api/auth</div>
+    <div class="chip">/api/courses</div>
+    <div class="chip">/api/bookings</div>
+    <div class="chip">/api/payments</div>
+    <div class="chip">/api/chatbot</div>
+    <div class="chip">/api/admin</div>
+    <div class="chip">/api/availability</div>
+    <div class="chip">/api/files</div>
+  </div>
+</div>
+<div class="arr"><span class="arr-lbl">SDK integrations · HTTP to port 5001</span></div>
+<div class="two-col">
+  <div class="sec l-sv">
+    <div class="sec-hd"><i class="ti ti-cloud" aria-hidden="true"></i> External services</div>
+    <div class="chips">
+      <div class="chip">Firebase Auth</div>
+      <div class="chip">Firestore DB</div>
+      <div class="chip">Stripe payments</div>
+      <div class="chip">Cloudinary CDN</div>
+      <div class="chip">Gemini AI</div>
+      <div class="chip">Gmail SMTP</div>
+    </div>
+  </div>
+  <div class="sec l-qa">
+    <div class="sec-hd"><i class="ti ti-brain" aria-hidden="true"></i> Semantic QA — Python · Flask</div>
+    <div class="chips">
+      <div class="chip">FAISS dense search</div>
+      <div class="chip">BM25 sparse</div>
+      <div class="chip">Flan-T5 answer gen</div>
+      <div class="chip">Cross-encoder rerank</div>
+      <div class="chip">6 psychology PDFs</div>
+    </div>
+  </div>
+</div>
+<div class="arr"><span class="arr-lbl">NoSQL persistence</span></div>
+<div class="sec l-db">
+  <div class="sec-hd"><i class="ti ti-database" aria-hidden="true"></i> Data layer — Firebase Firestore (NoSQL)</div>
+  <div class="chips">
+    <div class="chip">users</div>
+    <div class="chip">professionals</div>
+    <div class="chip">courses</div>
+    <div class="chip">bookings</div>
+    <div class="chip">payments</div>
+    <div class="chip">availability</div>
+    <div class="chip">chat_history</div>
+    <div class="chip">reviews</div>
+  </div>
+</div>
+</div>
