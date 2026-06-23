@@ -506,9 +506,9 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 
 ## 👨‍💻 Author
 
-**Haseeb Malik** — Final Year Project (FYP)
+**Nafil Haroon** — Final Year Project (FYP)
 
-📧 haseeb4444059@gmail.com
+📧 nafeelmemon@gmail.com
 
 ---
 
